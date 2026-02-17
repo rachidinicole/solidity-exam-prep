@@ -1,0 +1,28 @@
+const { expect } = require("chai");
+const hre = require("hardhat");
+
+describe("Test Contract", function () {
+  it("Should return the correct message", async function () {
+    // Deploy the Test contract
+    const Test = await hre.ethers.getContractFactory("Test");
+    const test = await Test.deploy();
+    await test.waitForDeployment();
+
+    // Call the getMessage function
+    const message = await test.getMessage();
+
+    // Check if it matches the expected message
+    expect(message).to.equal("Exam Ready!");
+  });
+
+  it("Should have the correct initial message", async function () {
+    // Deploy the Test contract
+    const Test = await hre.ethers.getContractFactory("Test");
+    const test = await Test.deploy();
+    await test.waitForDeployment();
+
+    // Check the public message variable directly 
+    const message = await test.message();
+    expect(message).to.equal("Exam Ready!");
+  });
+});
